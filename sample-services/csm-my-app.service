@@ -1,0 +1,9 @@
+[Unit]
+Description=My Simple Background Service
+
+[Service]
+ExecStart=/home/trgnam04/Ubuntu_Workspace/Service-Manager/sample-services/csm-my-app.sh
+Restart=always
+
+[Install]
+WantedBy=default.target

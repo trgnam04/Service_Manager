@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Custom Service Manager Auditor every 1 minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,20 @@
+# 1. Tạo private key cho service
+openssl genpkey -algorithm RSA -out cs,-servicve-name.key -pkeyopt rsa_keygen_bits:2048
+
+# 2. Tạo Yêu cầu Cấp chứng chỉ (CSR)
+openssl req -new -key csm-my-app.key -out csm-service-name.csr -subj "/C=VN/O=My Company/CN=csm-service-name.service"
+
+# 3. Dùng CA Gốc để ký, cấp chứng chỉ .crt
+openssl x509 -req -in csm-service-name.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out csm-service-name.crt -days 365 -sha256
+
+# Dùng "key bí mật" của service để ký vào "file service"
+openssl dgst -sha256 \
+    -sign csm-my-app.key \
+    -out csm-my-app.service.sig \
+    csm-service-name.service
+    
+
+
+cp csm-audit-multi-user.sh /usr/local/sbin/
+cp process_services.sh /usr/local/lib/csm/
+cp service-manager /usr/local/bin/

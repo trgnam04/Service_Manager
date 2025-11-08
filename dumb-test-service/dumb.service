@@ -1,0 +1,10 @@
+[Unit]
+Description=Dumb Test Service with Timestamp Logging
+
+[Service]
+ExecStart=/home/trgnam04/Ubuntu_Workspace/Service-Manager/dumb-test-service/dumb-log.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

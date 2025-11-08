@@ -1,0 +1,6 @@
+[Unit]
+Description=Custom Service Manager Auditor (Multi-User)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/sbin/csm-audit-multi-user.sh
